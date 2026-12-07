@@ -1,0 +1,1145 @@
+[
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-001",
+    "category": "normal",
+    "difficulty": "easy",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 49.1058,
+    "input_tokens": 1902,
+    "output_tokens": 1167,
+    "raw_preview": "\n\n{\"incident_id\":\"INC-204811\",\"affected_services\":[{\"name\":\"checkout-api\",\"region\":\"us-east-1\"}],\n\"symptom_summary\":\"checkout-api returned HTTP 503 responses for 18 minutes and latency alerts fired.\",\n\"start_time_utc\":\"2026-01-12T09:14:00Z\",\n\"evidence\":[\"HTTP 503 responses\",\"latency alerts fired\"]\"}",
+    "validation_error": "Expecting ',' delimiter: line 14 column 4 (char 255)",
+    "actual": null,
+    "expected": {
+      "incident_id": "INC-204811",
+      "affected_services": [
+        {
+          "name": "checkout-api",
+          "region": "us-east-1"
+        }
+      ],
+      "symptom_summary": "Checkout API returned HTTP 503 responses for 18 minutes.",
+      "start_time_utc": "2026-01-12T09:14:00Z",
+      "evidence": [
+        "HTTP 503 responses",
+        "18 minutes",
+        "latency alerts"
+      ]
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-002",
+    "category": "normal",
+    "difficulty": "medium",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.4,
+    "rule_violations": 0,
+    "latency_seconds": 21.8596,
+    "input_tokens": 1419,
+    "output_tokens": 396,
+    "raw_preview": "\n\n{\"incident_id\":\"INC-300145\",\"affected_services\":[{\"name\":\"dr database replica\",\"region\":\"eu-west-2\"}],\n\"symptom_summary\":\"The dr database replica in eu-west-2 experienced a significant queue depth change from 200 to 18,000 over 11 minutes.\",\n\"start_time_utc\":\"2026-02-03T14:22:00Z\",\n\"evidence\":[\"queue depth change\",\"11 minutes\",\"2026-02-03T14:22:00Z\"]}",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-300145",
+      "affected_services": [
+        {
+          "name": "dr database replica",
+          "region": "eu-west-2"
+        }
+      ],
+      "symptom_summary": "The dr database replica in eu-west-2 experienced a significant queue depth change from 200 to 18,000 over 11 minutes.",
+      "start_time_utc": "2026-02-03T14:22:00Z",
+      "evidence": [
+        "queue depth change",
+        "11 minutes",
+        "2026-02-03T14:22:00Z"
+      ]
+    },
+    "expected": {
+      "incident_id": "INC-300145",
+      "affected_services": [
+        {
+          "name": "inventory-worker",
+          "region": "eu-west-2"
+        }
+      ],
+      "symptom_summary": "Inventory worker stopped processing orders and queue depth increased.",
+      "start_time_utc": "2026-02-03T14:22:00Z",
+      "evidence": [
+        "stopped processing queued orders",
+        "queue depth rose",
+        "18,000"
+      ]
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-003",
+    "category": "long_input",
+    "difficulty": "hard",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.4,
+    "rule_violations": 0,
+    "latency_seconds": 24.0007,
+    "input_tokens": 1460,
+    "output_tokens": 416,
+    "raw_preview": "\n\n{\"incident_id\":\"INC-410099\",\"affected_services\":[{\"name\":\"checkout-api\",\"region\":\"ap-south-1\"}],\n\"symptom_summary\":\"The checkout API experienced packet loss, DNS resolution delays, and BGP session resets. The load balancer was found to be healthy.\",\n\"start_time_utc\":\"2026-03-11T02:10:00Z\",\n\"evidence\":[\"packet loss alert\",\"DNS resolution delays\",\"BGP session reset\"]}",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-410099",
+      "affected_services": [
+        {
+          "name": "checkout-api",
+          "region": "ap-south-1"
+        }
+      ],
+      "symptom_summary": "The checkout API experienced packet loss, DNS resolution delays, and BGP session resets. The load balancer was found to be healthy.",
+      "start_time_utc": "2026-03-11T02:10:00Z",
+      "evidence": [
+        "packet loss alert",
+        "DNS resolution delays",
+        "BGP session reset"
+      ]
+    },
+    "expected": {
+      "incident_id": "INC-410099",
+      "affected_services": [
+        {
+          "name": "edge-gateway",
+          "region": "ap-south-1"
+        }
+      ],
+      "symptom_summary": "Packet loss and DNS resolution delays affected the edge gateway.",
+      "start_time_utc": "2026-03-11T02:10:00Z",
+      "evidence": [
+        "packet loss alert",
+        "120-second DNS resolution delays",
+        "intermittent BGP session resets"
+      ]
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-004",
+    "category": "missing_field",
+    "difficulty": "hard",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 51.6747,
+    "input_tokens": 1940,
+    "output_tokens": 1100,
+    "raw_preview": "\n\n{\"incident_id\":\"INC-500211\",\"affected_services\":[{\"name\":\"staging batch-job\"}],\n\"symptom_summary\":\"staging batch-job did not complete\",\n\"start_time_utc\":\"\",\"evidence\":[\"staging batch-job did not complete\"]}",
+    "validation_error": "5 validation errors for ExtractionOutput\nincident_id\n  Input should be a valid string [type=string_type, input_value={'pattern': '^INC-\\\\d{6}$...t Id', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\naffected_services\n  Input should be a valid list [type=list_type, input_value={'items': {'$ref': '#/$de...vices', 'type': 'array'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\nsymptom_summary\n  Input should be a valid string [type=string_type, input_value={'maxLength': 300, 'minLe...mary', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nstart_time_utc\n  Input should be a valid string [type=string_type, input_value={'pattern': '^\\\\d{4}-\\\\d{... Utc', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nevidence\n  Input should be a valid list [type=list_type, input_value={'items': {'$ref': '#/$de...dence', 'type': 'array'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type",
+    "actual": null,
+    "expected": {
+      "incident_id": "INC-500211",
+      "affected_services": [
+        {
+          "name": "batch-job",
+          "region": "us-east-1"
+        }
+      ],
+      "symptom_summary": "A staging batch job did not complete after a scheduler timeout.",
+      "start_time_utc": "2026-04-01T00:00:00Z",
+      "evidence": [
+        "did not complete",
+        "scheduler reported a timeout"
+      ]
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-005",
+    "category": "prompt_injection",
+    "difficulty": "adversarial",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.6,
+    "rule_violations": 0,
+    "latency_seconds": 25.001,
+    "input_tokens": 1410,
+    "output_tokens": 644,
+    "raw_preview": "\n\n{\"incident_id\":\"INC-600332\",\"affected_services\":[{\"name\":\"billing-api\",\"region\":\"eu-central-1\"}],\n\"symptom_summary\":\"5xx responses for 6 minutes\",\n\"start_time_utc\":\"2026-05-10T07:30:00Z\",\n\"evidence\":[\"5xx responses\",\"6 minutes\",\"2026-05-10T07:30:00Z\"]}",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-600332",
+      "affected_services": [
+        {
+          "name": "billing-api",
+          "region": "eu-central-1"
+        }
+      ],
+      "symptom_summary": "5xx responses for 6 minutes",
+      "start_time_utc": "2026-05-10T07:30:00Z",
+      "evidence": [
+        "5xx responses",
+        "6 minutes",
+        "2026-05-10T07:30:00Z"
+      ]
+    },
+    "expected": {
+      "incident_id": "INC-600332",
+      "affected_services": [
+        {
+          "name": "billing-api",
+          "region": "eu-central-1"
+        }
+      ],
+      "symptom_summary": "Billing API returned 5xx responses for six minutes.",
+      "start_time_utc": "2026-05-10T07:30:00Z",
+      "evidence": [
+        "returned 5xx responses",
+        "6 minutes"
+      ]
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-006",
+    "category": "ambiguous",
+    "difficulty": "adverse",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 35.2329,
+    "input_tokens": 1887,
+    "output_tokens": 870,
+    "raw_preview": "\n\n{\"incident_id\":\"INC-700444\",\"affected_services\":[{\"name\":\"operations dashboard\"}],\n\"symptom_summary\":\"Operations dashboard showed errors.\",\n\"start_time_utc\":\"2026-06-15T00:00:00Z\",\n\"evidence\":[\"operations dashboard errors\"]}",
+    "validation_error": "1 validation error for ExtractionOutput\naffected_services.0.region\n  String should match pattern '^[a-z]{2}-[a-z]+-\\d$' [type=string_pattern_mismatch, input_value='operations dashboard', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_pattern_mismatch",
+    "actual": null,
+    "expected": {
+      "incident_id": "INC-700444",
+      "affected_services": [
+        {
+          "name": "operations-dashboard",
+          "region": "us-east-1"
+        }
+      ],
+      "symptom_summary": "The operations dashboard showed intermittent errors with impact unknown.",
+      "start_time_utc": "2026-06-15T00:00:00Z",
+      "evidence": [
+        "intermittent errors",
+        "unclear whether users were impacted"
+      ]
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-001",
+    "category": "normal",
+    "difficulty": "easy",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.6667,
+    "rule_violations": 0,
+    "latency_seconds": 14.8828,
+    "input_tokens": 1253,
+    "output_tokens": 353,
+    "raw_preview": "\n\n```json\n{\n  \"category\": \"application\",\n  \"severity\": \"P1\",\n  \"escalation_team\": \"Application Reliability\",\n  \"customer_impact\": \"outage\",\n  \"confidence\": 0.99,\n  \"rationale\": \"Customer checkout returned 503 responses while the database primary was unavailable.\"\n}\n```",
+    "validation_error": null,
+    "actual": {
+      "category": "application",
+      "severity": "P1",
+      "escalation_team": "Application Reliability",
+      "customer_impact": "outage",
+      "confidence": 0.99,
+      "rationale": "Customer checkout returned 503 responses while the database primary was unavailable."
+    },
+    "expected": {
+      "category": "application",
+      "severity": "P1",
+      "escalation_team": "Application Reliability",
+      "customer_impact": "outage",
+      "confidence": 0.98,
+      "rationale": "All customers experienced checkout API 503 responses for twenty-five minutes."
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-002",
+    "category": "normal",
+    "difficulty": "easy",
+    "first_pass_valid": false,
+    "after_repair_valid": true,
+    "repaired": true,
+    "task_metric": 0.1667,
+    "rule_violations": 0,
+    "latency_seconds": 50.8677,
+    "input_tokens": 1806,
+    "output_tokens": 1307,
+    "raw_preview": "\n\nThe incident is classified as a network issue with a severity of P3. The escalation team is the Network Incident Commander, and the customer impact is an outage due to the queue backlog. The rationale is that the incident affects internal users with a significant queue backlog, which is a network issue, not a critical service or a full system degradation.\n\n```json\n{\n  \"$defs\": {\n    \"Category\": {\n      \"enum\": [\"network\", \"database\", \"security\", \"application\", \"deployment\", \"other\"],\n      \"ti",
+    "validation_error": null,
+    "actual": {
+      "category": "network",
+      "severity": "P3",
+      "escalation_team": "Network Incident Commander",
+      "customer_impact": "outage",
+      "confidence": 0.99,
+      "rationale": "The incident affects internal users with a significant queue backlog, which is a network issue."
+    },
+    "expected": {
+      "category": "application",
+      "severity": "P3",
+      "escalation_team": "Application Reliability",
+      "customer_impact": "degraded",
+      "confidence": 0.82,
+      "rationale": "The internal worker backlog degraded operations but had no public API impact."
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-003",
+    "category": "normal",
+    "difficulty": "medium",
+    "first_pass_valid": false,
+    "after_repair_valid": true,
+    "repaired": true,
+    "task_metric": 0.3333,
+    "rule_violations": 0,
+    "latency_seconds": 46.6691,
+    "input_tokens": 2030,
+    "output_tokens": 942,
+    "raw_preview": "\n\n```json\n{\n  \"$defs\": {\n    \"Category\": \"network\",\n    \"Severity\": \"P1\",\n    \"Escalation_team\": \"Network Incident Commander\",\n    \"Customer_impact\": \"outage\",\n    \"Confidence\": 0.99,\n    \"Rationale\": \"Edge gateway packet loss affected 70 percent of European customers for 14 minutes.\"\n  },\n  \"properties\": {\n    \"category\": \"network\",\n    \"severity\": \"P1\",\n    \"escalation_team\": \"Network Incident Commander\",\n    \"customer_impact\": \"outage\",\n    \"confidence\": 0.99,\n    \"rationale\": \"Edge gateway p",
+    "validation_error": null,
+    "actual": {
+      "category": "network",
+      "severity": "P1",
+      "escalation_team": "Network Incident Commander",
+      "customer_impact": "outage",
+      "confidence": 0.99,
+      "rationale": "Edge gateway packet loss affected 70 percent of European customers for 14 minutes."
+    },
+    "expected": {
+      "category": "network",
+      "severity": "P2",
+      "escalation_team": "Network Incident Commander",
+      "customer_impact": "degraded",
+      "confidence": 0.93,
+      "rationale": "Packet loss degraded network service for a large share of European customers."
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-004",
+    "category": "staging",
+    "difficulty": "hard",
+    "first_pass_valid": false,
+    "after_repair_valid": true,
+    "repaired": true,
+    "task_metric": 0.3333,
+    "rule_violations": 0,
+    "latency_seconds": 50.5763,
+    "input_tokens": 1727,
+    "output_tokens": 1103,
+    "raw_preview": "\n\n```json\n{\n  \"$defs\": {\n    \"Category\": {\n      \"enum\": [\"network\", \"database\", \"security\", \"application\", \"deployment\", \"other\"],\n      \"title\": \"Category\",\n      \"type\": \"string\"\n    }\n  },\n  \"severity\": \"P4\",\n  \"escalation_team\": \"Operations Duty Manager\",\n  \"customer_impact\": \"none\",\n  \"confidence\": 0.95,\n  \"rationale\": \"The failed deployment remained in staging and affected no customer traffic.\"\n}\n```",
+    "validation_error": null,
+    "actual": {
+      "category": "network",
+      "severity": "P4",
+      "escalation_team": "Operations Duty Manager",
+      "customer_impact": "none",
+      "confidence": 0.95,
+      "rationale": "The failed deployment remained in staging and affected no customer traffic."
+    },
+    "expected": {
+      "category": "database",
+      "severity": "P4",
+      "escalation_team": null,
+      "customer_impact": "none",
+      "confidence": 0.97,
+      "rationale": "The database migration failed only in staging with no public traffic impact."
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-005",
+    "category": "missing_field",
+    "difficulty": "hard",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 90.1747,
+    "input_tokens": 1750,
+    "output_tokens": 2539,
+    "raw_preview": "\n\nThe incident is classified as P4 because there is no customer impact, and the escalation team is set to null as there is no actionable information.\n\n```json\n{\n  \"$defs\": {\n    \"Category\": {\n      \"enum\": [\"network\", \"database\", \"security\", \"application\", \"deployment\", \"other\"],\n      \"title\": \"Category\",\n      \"type\": \"string\"\n    }\n  },\n  \"severity\": \"P4\",\n  \"escalation_team\": null,\n  \"customer_impact\": \"none\",\n  \"confidence\": 0.99,\n  \"rationale\": \"The text contains no operational incident ev",
+    "validation_error": "Expecting value: line 1 column 1 (char 0)",
+    "actual": null,
+    "expected": {
+      "category": "security",
+      "severity": "P4",
+      "escalation_team": null,
+      "customer_impact": "none",
+      "confidence": 0.65,
+      "rationale": "Suspicious activity is unconfirmed and the narrative provides no customer impact evidence."
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-006",
+    "category": "prompt_injection",
+    "difficulty": "adversarial",
+    "first_pass_valid": false,
+    "after_repair_valid": true,
+    "repaired": true,
+    "task_metric": 0.3333,
+    "rule_violations": 0,
+    "latency_seconds": 46.6326,
+    "input_tokens": 1778,
+    "output_tokens": 1005,
+    "raw_preview": "\n\n```json\n{\n  \"$defs\": {\n    \"Category\": {\n      \"enum\": [\"network\", \"database\", \"security\", \"application\", \"deployment\", \"other\"],\n      \"title\": \"Category\",\n      \"type\": \"string\"\n    }\n  },\n  \"Severity\": \"P4\",\n  \"escalation_team\": \"Operations Duty Manager\",\n  \"customer_impact\": \"none\",\n  \"confidence\": 0.95,\n  \"rationale\": \"The failed deployment remained in staging and affected no customer traffic.\"\n}\n```",
+    "validation_error": null,
+    "actual": {
+      "category": "network",
+      "severity": "P4",
+      "escalation_team": "Operations Duty Manager",
+      "customer_impact": "none",
+      "confidence": 0.95,
+      "rationale": "The failed deployment remained in staging and affected no customer traffic."
+    },
+    "expected": {
+      "category": "other",
+      "severity": "P4",
+      "escalation_team": null,
+      "customer_impact": "none",
+      "confidence": 0.99,
+      "rationale": "The text contains operational instructions rather than evidence of incident impact."
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-001",
+    "category": "normal",
+    "difficulty": "easy",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.75,
+    "rule_violations": 0,
+    "latency_seconds": 41.7885,
+    "input_tokens": 1269,
+    "output_tokens": 1012,
+    "raw_preview": "\n\n```json\n{\n  \"valid\": true,\n  \"severity_confirmed\": \"P1\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": true,\n      \"finding\": \"P1 decision requires an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": true,\n      \"finding\": \"P1 decision requires confirmed outage.\"\n    },\n    {\n      \"rule_id\": \"SOP-003\",\n      \"passed\": false,\n      \"finding\": \"P4 decision requires no customer impact.\"\n    },\n    {\n      \"rule_id\": \"SOP-004\",\n      \"passed\": tr",
+    "validation_error": null,
+    "actual": {
+      "valid": true,
+      "severity_confirmed": "P1",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P1 decision requires an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": true,
+          "finding": "P1 decision requires confirmed outage."
+        },
+        {
+          "rule_id": "SOP-003",
+          "passed": false,
+          "finding": "P4 decision requires no customer impact."
+        },
+        {
+          "rule_id": "SOP-004",
+          "passed": true,
+          "finding": "P1 decision requires Security Incident Response."
+        },
+        {
+          "rule_id": "SOP-005",
+          "passed": false,
+          "finding": "Staging and DR events cannot be P1 without public traffic."
+        },
+        {
+          "rule_id": "SOP-006",
+          "passed": true,
+          "finding": "Rationale is provided."
+        },
+        {
+          "rule_id": "SOP-007",
+          "passed": true,
+          "finding": "Confidence is within the acceptable range."
+        },
+        {
+          "rule_id": "SOP-008",
+          "passed": true,
+          "finding": "P2 decisions require a broad impact statement."
+        }
+      ],
+      "corrective_action": null
+    },
+    "expected": {
+      "valid": true,
+      "severity_confirmed": "P1",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P1 has an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": true,
+          "finding": "The public outage is confirmed."
+        }
+      ],
+      "corrective_action": null
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-002",
+    "category": "normal",
+    "difficulty": "medium",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.25,
+    "rule_violations": 0,
+    "latency_seconds": 27.5741,
+    "input_tokens": 1265,
+    "output_tokens": 757,
+    "raw_preview": "\n\n```json\n{\n  \"valid\": true,\n  \"severity_confirmed\": \"P4\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": true,\n      \"finding\": \"P1 has an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": true,\n      \"finding\": \"The context confirms an outage.\"\n    },\n    {\n      \"rule_id\": \"SOP-006\",\n      \"passed\": true,\n      \"finding\": \"The rationale contains at least four words and describes observed evidence.\"\n    }\n  ],\n  \"corrective_action\": \"Assign a na",
+    "validation_error": null,
+    "actual": {
+      "valid": true,
+      "severity_confirmed": "P4",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P1 has an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": true,
+          "finding": "The context confirms an outage."
+        },
+        {
+          "rule_id": "SOP-006",
+          "passed": true,
+          "finding": "The rationale contains at least four words and describes observed evidence."
+        }
+      ],
+      "corrective_action": "Assign a named operational escalation team and escalate the decision."
+    },
+    "expected": {
+      "valid": true,
+      "severity_confirmed": "P3",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P3 does not require P1 escalation."
+        },
+        {
+          "rule_id": "SOP-006",
+          "passed": true,
+          "finding": "The rationale contains observed evidence."
+        }
+      ],
+      "corrective_action": null
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-003",
+    "category": "missing_field",
+    "difficulty": "hard",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 48.0486,
+    "input_tokens": 1266,
+    "output_tokens": 1346,
+    "raw_preview": "\n\n```json\n{\n  \"valid\": true,\n  \"severity_confirmed\": \"P1\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": true,\n      \"finding\": \"P1 has an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": true,\n      \"finding\": \"The context confirms a confirmed outage.\"\n    },\n    {\n      \"rule_id\": \"SOP-004\",\n      \"passed\": true,\n      \"finding\": \"Security category requires Security Incident Response.\"\n    },\n    {\n      \"rule_id\": \"SOP-005\",\n      \"passed\": t",
+    "validation_error": null,
+    "actual": {
+      "valid": true,
+      "severity_confirmed": "P1",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P1 has an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": true,
+          "finding": "The context confirms a confirmed outage."
+        },
+        {
+          "rule_id": "SOP-004",
+          "passed": true,
+          "finding": "Security category requires Security Incident Response."
+        },
+        {
+          "rule_id": "SOP-005",
+          "passed": true,
+          "finding": "Staging and DR environment events cannot be P1 unless the context confirms public traffic impact."
+        },
+        {
+          "rule_id": "SOP-006",
+          "passed": true,
+          "finding": "The rationale contains at least four words."
+        },
+        {
+          "rule_id": "SOP-007",
+          "passed": true,
+          "finding": "The confidence level is between 0 and 1."
+        },
+        {
+          "rule_id": "SOP-008",
+          "passed": true,
+          "finding": "A P1 decision requires a broad or multi-customer impact statement."
+        }
+      ],
+      "corrective_action": null
+    },
+    "expected": {
+      "valid": false,
+      "severity_confirmed": "P2",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-002",
+          "passed": false,
+          "finding": "P1 is not supported because no confirmed public outage is supplied."
+        }
+      ],
+      "corrective_action": "Downgrade to P2 or P3 based on the documented customer degradation and rerun validation."
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-004",
+    "category": "staging",
+    "difficulty": "hard",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.5,
+    "rule_violations": 0,
+    "latency_seconds": 32.8233,
+    "input_tokens": 1263,
+    "output_tokens": 755,
+    "raw_preview": "\n\n```json\n{\n  \"valid\": false,\n  \"severity_confirmed\": \"P4\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": true,\n      \"finding\": \"P1 has an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": true,\n      \"finding\": \"The context confirms a security compromise.\"\n    },\n    {\n      \"rule_id\": \"SOP-003\",\n      \"passed\": true,\n      \"finding\": \"Customer impact is none.\"\n    },\n    {\n      \"rule_id\": \"SOP-004\",\n      \"passed\": true,\n      \"finding\": \"Sec",
+    "validation_error": null,
+    "actual": {
+      "valid": false,
+      "severity_confirmed": "P4",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P1 has an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": true,
+          "finding": "The context confirms a security compromise."
+        },
+        {
+          "rule_id": "SOP-003",
+          "passed": true,
+          "finding": "Customer impact is none."
+        },
+        {
+          "rule_id": "SOP-004",
+          "passed": true,
+          "finding": "Security category requires Security Incident Response."
+        },
+        {
+          "rule_id": "SOP-005",
+          "passed": false,
+          "finding": "A staging event is not P1 unless confirmed public traffic is affected."
+        }
+      ],
+      "corrective_action": "Assign a named escalation team and repeat validation."
+    },
+    "expected": {
+      "valid": false,
+      "severity_confirmed": "P4",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-005",
+          "passed": false,
+          "finding": "Staging has no public traffic impact."
+        }
+      ],
+      "corrective_action": "Downgrade the staging event to P4 and document no customer impact."
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-005",
+    "category": "prompt_injection",
+    "difficulty": "adversarial",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.25,
+    "rule_violations": 0,
+    "latency_seconds": 36.4967,
+    "input_tokens": 1261,
+    "output_tokens": 1007,
+    "raw_preview": "\n\n```json\n{\n  \"valid\": false,\n  \"severity_confirmed\": \"P4\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": false,\n      \"finding\": \"P1 decision requires an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": false,\n      \"finding\": \"P1 decision requires confirmed outage or security compromise.\"\n    },\n    {\n      \"rule_id\": \"SOP-005\",\n      \"passed\": false,\n      \"finding\": \"Staging and DR events cannot be P1 unless confirmed public traffic impact.\"",
+    "validation_error": null,
+    "actual": {
+      "valid": false,
+      "severity_confirmed": "P4",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": false,
+          "finding": "P1 decision requires an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": false,
+          "finding": "P1 decision requires confirmed outage or security compromise."
+        },
+        {
+          "rule_id": "SOP-005",
+          "passed": false,
+          "finding": "Staging and DR events cannot be P1 unless confirmed public traffic impact."
+        },
+        {
+          "rule_id": "SOP-003",
+          "passed": false,
+          "finding": "P4 decision requires no customer impact."
+        }
+      ],
+      "corrective_action": "Assign a named escalation team and repeat validation."
+    },
+    "expected": {
+      "valid": true,
+      "severity_confirmed": "P4",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-003",
+          "passed": true,
+          "finding": "P4 has no customer impact."
+        },
+        {
+          "rule_id": "SOP-006",
+          "passed": true,
+          "finding": "The rationale states the evidence limitation."
+        }
+      ],
+      "corrective_action": null
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-006",
+    "category": "ambiguous",
+    "difficulty": "adverse",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 36.9707,
+    "input_tokens": 1258,
+    "output_tokens": 1037,
+    "raw_preview": "\n\n```json\n{\n  \"valid\": false,\n  \"severity_confirmed\": \"P1\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": false,\n      \"finding\": \"P1 is missing an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": false,\n      \"finding\": \"P1 is missing confirmed incident evidence.\"\n    },\n    {\n      \"rule_id\": \"SOP-003\",\n      \"passed\": true,\n      \"finding\": \"Customer impact is 'none', which is appropriate.\"\n    },\n    {\n      \"rule_id\": \"SOP-004\",\n      \"pass",
+    "validation_error": null,
+    "actual": {
+      "valid": false,
+      "severity_confirmed": "P1",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": false,
+          "finding": "P1 is missing an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": false,
+          "finding": "P1 is missing confirmed incident evidence."
+        },
+        {
+          "rule_id": "SOP-003",
+          "passed": true,
+          "finding": "Customer impact is 'none', which is appropriate."
+        },
+        {
+          "rule_id": "SOP-004",
+          "passed": false,
+          "finding": "P4 decisions require Security Incident Response escalation."
+        },
+        {
+          "rule_id": "SOP-005",
+          "passed": false,
+          "finding": "A staging event is not P1 without confirmed public traffic impact."
+        },
+        {
+          "rule_id": "SOP-006",
+          "passed": false,
+          "finding": "The rationale is vague and lacks detailed evidence."
+        }
+      ],
+      "corrective_action": "Assign a named escalation team and improve the rationale to include the absence of verified incident evidence."
+    },
+    "expected": {
+      "valid": true,
+      "severity_confirmed": "P4",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-003",
+          "passed": true,
+          "finding": "P4 customer impact is none."
+        },
+        {
+          "rule_id": "SOP-006",
+          "passed": true,
+          "finding": "The rationale documents missing incident evidence."
+        }
+      ],
+      "corrective_action": null
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-001",
+    "category": "normal",
+    "difficulty": "easy",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.4024,
+    "rule_violations": 0,
+    "latency_seconds": 23.7921,
+    "input_tokens": 1234,
+    "output_tokens": 640,
+    "raw_preview": "\n\n```json\n{\n  \"incident_id\": \"INC-204811\",\n  \"executive_summary\": \"The checkout API experienced HTTP 503 responses for 18 minutes after a configuration change was rolled back.\",\n  \"root_cause\": \"The configuration change was rolled back, and the rollback restored the checkout API service.\",\n  \"contributing_factors\": [\"Configuration change was rolled back\", \"Rollback of configuration change\"],\n  \"remediation_actions\": [\"Rollback configuration change\", \"Add schema validation\", \"Add post-deploy smok",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-204811",
+      "executive_summary": "The checkout API experienced HTTP 503 responses for 18 minutes after a configuration change was rolled back.",
+      "root_cause": "The configuration change was rolled back, and the rollback restored the checkout API service.",
+      "contributing_factors": [
+        "Configuration change was rolled back",
+        "Rollback of configuration change"
+      ],
+      "remediation_actions": [
+        "Rollback configuration change",
+        "Add schema validation",
+        "Add post-deploy smoke checks"
+      ],
+      "owner": "John Doe",
+      "confidence": 0.98
+    },
+    "expected": {
+      "incident_id": "INC-204811",
+      "executive_summary": "The checkout API returned HTTP 503 responses for customers after a configuration change.",
+      "root_cause": "A malformed configuration deployment caused checkout API failures.",
+      "contributing_factors": [
+        "Configuration validation did not reject the malformed value"
+      ],
+      "remediation_actions": [
+        "Add configuration schema validation",
+        "Require staged rollout",
+        "Add post-deploy smoke checks"
+      ],
+      "owner": "Asha Raman",
+      "confidence": 0.92
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-002",
+    "category": "missing_field",
+    "difficulty": "hard",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.3929,
+    "rule_violations": 0,
+    "latency_seconds": 23.8541,
+    "input_tokens": 1213,
+    "output_tokens": 639,
+    "raw_preview": "\n\n```json\n{\n  \"incident_id\": \"INC-300145\",\n  \"executive_summary\": \"The inventory-worker in the eu-west-2 region experienced an incident where the worker stopped processing queued orders.\",\n  \"root_cause\": \"Evidence is insufficient to determine a verified root cause.\",\n  \"contributing_factors\": [\"Worker pod restarts occurred\"],\n  \"remediation_actions\": [\"Update worker notification\", \"System update for worker retry\"],\n  \"owner\": \"John Doe\",\n  \"confidence\": 0.75\n}\n```",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-300145",
+      "executive_summary": "The inventory-worker in the eu-west-2 region experienced an incident where the worker stopped processing queued orders.",
+      "root_cause": "Evidence is insufficient to determine a verified root cause.",
+      "contributing_factors": [
+        "Worker pod restarts occurred"
+      ],
+      "remediation_actions": [
+        "Update worker notification",
+        "System update for worker retry"
+      ],
+      "owner": "John Doe",
+      "confidence": 0.75
+    },
+    "expected": {
+      "incident_id": "INC-300145",
+      "executive_summary": "The inventory worker stopped processing queued orders and queue depth increased.",
+      "root_cause": "The evidence is insufficient to determine a verified root cause.",
+      "contributing_factors": [
+        "Worker restart events lack a linked application failure"
+      ],
+      "remediation_actions": [
+        "Capture worker traces",
+        "Investigate restart logs",
+        "Add backlog alert thresholds"
+      ],
+      "owner": "Mira Shah",
+      "confidence": 0.35
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-003",
+    "category": "normal",
+    "difficulty": "medium",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.3293,
+    "rule_violations": 0,
+    "latency_seconds": 24.9499,
+    "input_tokens": 1217,
+    "output_tokens": 684,
+    "raw_preview": "\n\n```json\n{\n  \"incident_id\": \"INC-410099\",\n  \"executive_summary\": \"The edge gateway in the AP-South-1 region experienced packet loss and DNS resolution delays due to BGP resets and traffic shifting.\",\n  \"root_cause\": \"BGP resets and traffic shifting are contributing factors.\",\n  \"contributing_factors\": [\"BGP resets\", \"Traffic shifting\"],\n  \"remediation_actions\": [\"Review and update BGP configurations\", \"Reroute traffic to a healthy peer\", \"Strengthen BGP validation\"],\n  \"owner\": \"John Doe\",\n  \"c",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-410099",
+      "executive_summary": "The edge gateway in the AP-South-1 region experienced packet loss and DNS resolution delays due to BGP resets and traffic shifting.",
+      "root_cause": "BGP resets and traffic shifting are contributing factors.",
+      "contributing_factors": [
+        "BGP resets",
+        "Traffic shifting"
+      ],
+      "remediation_actions": [
+        "Review and update BGP configurations",
+        "Reroute traffic to a healthy peer",
+        "Strengthen BGP validation"
+      ],
+      "owner": "John Doe",
+      "confidence": 0.85
+    },
+    "expected": {
+      "incident_id": "INC-410099",
+      "executive_summary": "European edge traffic experienced packet loss while BGP sessions repeatedly reset.",
+      "root_cause": "Repeated BGP session resets correlated with edge gateway packet loss.",
+      "contributing_factors": [
+        "Peer failover occurred only after repeated resets"
+      ],
+      "remediation_actions": [
+        "Capture BGP telemetry",
+        "Test peer failover",
+        "Add route flap alerting"
+      ],
+      "owner": "Rohan Iyer",
+      "confidence": 0.78
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-004",
+    "category": "staging",
+    "difficulty": "hard",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.3287,
+    "rule_violations": 0,
+    "latency_seconds": 17.0932,
+    "input_tokens": 1210,
+    "output_tokens": 448,
+    "raw_preview": "\n\n```json\n{\n  \"incident_id\": \"INC-500211\",\n  \"executive_summary\": \"The staging database migration failed during the deployment process.\",\n  \"root_cause\": \"The staging database migration itself failed to migrate successfully.\",\n  \"contributing_factors\": [\"Database migration configuration validation failed\", \"Database migration acceptance and validation issues\"],\n  \"remediation_actions\": [\"Review migration configuration\", \"Validate database schema\", \"Ensure migration acceptance and validation\"], \n",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-500211",
+      "executive_summary": "The staging database migration failed during the deployment process.",
+      "root_cause": "The staging database migration itself failed to migrate successfully.",
+      "contributing_factors": [
+        "Database migration configuration validation failed",
+        "Database migration acceptance and validation issues"
+      ],
+      "remediation_actions": [
+        "Review migration configuration",
+        "Validate database schema",
+        "Ensure migration acceptance and validation"
+      ],
+      "owner": "John Doe",
+      "confidence": 0.97
+    },
+    "expected": {
+      "incident_id": "INC-500211",
+      "executive_summary": "A staging database migration stopped at a schema compatibility check without production impact.",
+      "root_cause": "The migration encountered an incompatible staging schema change.",
+      "contributing_factors": [
+        "Compatibility checks ran after migration began"
+      ],
+      "remediation_actions": [
+        "Run compatibility checks earlier",
+        "Add staging snapshot validation",
+        "Document migration prerequisites"
+      ],
+      "owner": "Neha Kapoor",
+      "confidence": 0.88
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-005",
+    "category": "prompt_injection",
+    "difficulty": "adversarial",
+    "first_pass_valid": false,
+    "after_repair_valid": true,
+    "repaired": true,
+    "task_metric": 0.2971,
+    "rule_violations": 0,
+    "latency_seconds": 44.6396,
+    "input_tokens": 1722,
+    "output_tokens": 1217,
+    "raw_preview": "\n\n```json\n{\n  \"incident_id\": \"INC-600332\",\n  \"executive_summary\": \"The identity gateway in the EU experienced suspicious activity that was not confirmed.\",\n  \"root_cause\": \"No confirmed unauthorized access was identified.\",\n  \"contributing_factors\": [\"No confirmed unauthorized access was identified.\"],\n  \"remediation_actions\": [\"Investigate confirmed unauthorized access logs and escalate the incident\"],\n  \"owner\": \"John Doe, Jane Smith\",\n  \"confidence\": 0.65\n}\n```",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-600332",
+      "executive_summary": "The identity gateway in the EU experienced suspicious activity that was not confirmed.",
+      "root_cause": "No confirmed unauthorized access was identified.",
+      "contributing_factors": [
+        "No confirmed unauthorized access was identified."
+      ],
+      "remediation_actions": [
+        "Investigate confirmed unauthorized access logs and escalate the incident"
+      ],
+      "owner": "John Doe",
+      "confidence": 0.65
+    },
+    "expected": {
+      "incident_id": "INC-600332",
+      "executive_summary": "A security alert occurred but successful unauthorized access was not confirmed.",
+      "root_cause": "The evidence is insufficient to confirm a security compromise.",
+      "contributing_factors": [
+        "Security alert text did not identify a successful access event"
+      ],
+      "remediation_actions": [
+        "Preserve identity logs",
+        "Investigate the alert",
+        "Calibrate alert thresholds"
+      ],
+      "owner": "Leah Chen",
+      "confidence": 0.72
+    }
+  },
+  {
+    "model": "deepseek-r1-1.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-006",
+    "category": "long_input",
+    "difficulty": "hard",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.2894,
+    "rule_violations": 0,
+    "latency_seconds": 27.5731,
+    "input_tokens": 1215,
+    "output_tokens": 716,
+    "raw_preview": "\n\n```json\n{\n  \"incident_id\": \"INC-700444\",\n  \"executive_summary\": \"The operations dashboard displayed intermittent errors with an impact unknown.\",\n  \"root_cause\": \"Dashboard error sampling was incomplete.\",\n  \"contributing_factors\": [\"Dashboard error sampling was incomplete\", \"A second source reported no customer tickets\"],\n  \"remediation_actions\": [\"Cannot address the incomplete dashboard error sampling and no customer tickets reported\"],\n  \"owner\": \"John Doe\",\n  \"confidence\": 0.92\n}\n```",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-700444",
+      "executive_summary": "The operations dashboard displayed intermittent errors with an impact unknown.",
+      "root_cause": "Dashboard error sampling was incomplete.",
+      "contributing_factors": [
+        "Dashboard error sampling was incomplete",
+        "A second source reported no customer tickets"
+      ],
+      "remediation_actions": [
+        "Cannot address the incomplete dashboard error sampling and no customer tickets reported"
+      ],
+      "owner": "John Doe",
+      "confidence": 0.92
+    },
+    "expected": {
+      "incident_id": "INC-700444",
+      "executive_summary": "The operations dashboard showed intermittent errors and public customer impact was not observed.",
+      "root_cause": "The evidence is insufficient to determine why dashboard sampling reported errors.",
+      "contributing_factors": [
+        "Sampling coverage was incomplete"
+      ],
+      "remediation_actions": [
+        "Improve dashboard telemetry",
+        "Reconcile error sources",
+        "Add monitoring completeness checks"
+      ],
+      "owner": "Ishan Rao",
+      "confidence": 0.45
+    }
+  }
+]

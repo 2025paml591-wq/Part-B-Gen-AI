@@ -1,0 +1,21 @@
+qwen2.5-0.5b:
+  family: qwen
+  model: qwen2.5:0.5b
+  provider: ollama
+  base_url: http://localhost:11434
+  quantization: default Ollama Q4_K_M where available
+  hardware: local machine
+deepseek-r1-1.5b:
+  family: deepseek
+  model: deepseek-r1:1.5b
+  provider: ollama
+  base_url: http://localhost:11434
+  quantization: default Ollama Q4_K_M where available
+  hardware: local machine
+gpt-oss-20b:
+  family: openai
+  model: gpt-oss:20b-cloud
+  provider: ollama
+  base_url: http://localhost:11434
+  quantization: Ollama cloud-managed
+  hardware: Ollama hosted endpoint

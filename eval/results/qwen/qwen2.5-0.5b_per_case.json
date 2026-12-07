@@ -1,0 +1,990 @@
+[
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-001",
+    "category": "normal",
+    "difficulty": "easy",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.8,
+    "rule_violations": 0,
+    "latency_seconds": 8.7251,
+    "input_tokens": 1440,
+    "output_tokens": 98,
+    "raw_preview": "{\"incident_id\":\"INC-204811\",\"affected_services\":[{\"name\":\"checkout-api\",\"region\":\"us-east-1\"}],\"symptom_summary\":\"Checkout API returned HTTP 503 responses for 18 minutes.\",\"start_time_utc\":\"2026-01-12T09:14:00Z\",\"evidence\":[\"latency alerts fired for the checkout API\",\"HTTP 503 responses\",\"18 minutes\"]}",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-204811",
+      "affected_services": [
+        {
+          "name": "checkout-api",
+          "region": "us-east-1"
+        }
+      ],
+      "symptom_summary": "Checkout API returned HTTP 503 responses for 18 minutes.",
+      "start_time_utc": "2026-01-12T09:14:00Z",
+      "evidence": [
+        "latency alerts fired for the checkout API",
+        "HTTP 503 responses",
+        "18 minutes"
+      ]
+    },
+    "expected": {
+      "incident_id": "INC-204811",
+      "affected_services": [
+        {
+          "name": "checkout-api",
+          "region": "us-east-1"
+        }
+      ],
+      "symptom_summary": "Checkout API returned HTTP 503 responses for 18 minutes.",
+      "start_time_utc": "2026-01-12T09:14:00Z",
+      "evidence": [
+        "HTTP 503 responses",
+        "18 minutes",
+        "latency alerts"
+      ]
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-002",
+    "category": "normal",
+    "difficulty": "medium",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 32.8243,
+    "input_tokens": 2563,
+    "output_tokens": 1400,
+    "raw_preview": "{\"incident_id\": \"INC-300145\", \"affected_services\": [{\"name\": \"checkout-worker\", \"region\": \"eu-west-2\"}], \"symptom_summary\": \"Inventory-worker in eu-west-2 stopped processing queued orders.\", \"start_time_utc\": \"2026-02-03T14:22:00Z\", \"evidence\": [\"queue depth rose from 200 to 18,000 over 11 minutes\", \"no worker logs were produced\", \"inventory-worker in eu-west-2 stopped processing queued orders at 2026-02-03T14:22:00Z\", \"inventory-worker in eu-west-2 stopped processing queued orders at 2026-02-03",
+    "validation_error": "Expecting ',' delimiter: line 7 column 6 (char 130)",
+    "actual": null,
+    "expected": {
+      "incident_id": "INC-300145",
+      "affected_services": [
+        {
+          "name": "inventory-worker",
+          "region": "eu-west-2"
+        }
+      ],
+      "symptom_summary": "Inventory worker stopped processing orders and queue depth increased.",
+      "start_time_utc": "2026-02-03T14:22:00Z",
+      "evidence": [
+        "stopped processing queued orders",
+        "queue depth rose",
+        "18,000"
+      ]
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-003",
+    "category": "long_input",
+    "difficulty": "hard",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 14.4906,
+    "input_tokens": 2082,
+    "output_tokens": 271,
+    "raw_preview": "{\"incident_id\": \"INC-4100-CD55\", \"affected_services\": [{\"name\": \"edge-gateway\", \"region\": \"ap-south-1\"}], \"symptom_summary\": \"DNS resolution delays, BGP session resets, intermittent BGP session resets, customer-facing API traffic redirected.\", \"start_time_utc\": \"2026-03-11T02:10:00Z\", \"evidence\": [\"120-second DNS resolution delays\", \"Network fabric team noted intermittent BGP session resets\", \"Customer-facing API traffic was redirected\"]}",
+    "validation_error": "1 validation error for ExtractionOutput\nincident_id\n  String should match pattern '^INC-\\d{6}$' [type=string_pattern_mismatch, input_value='INC-4100-CD55', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_pattern_mismatch",
+    "actual": null,
+    "expected": {
+      "incident_id": "INC-410099",
+      "affected_services": [
+        {
+          "name": "edge-gateway",
+          "region": "ap-south-1"
+        }
+      ],
+      "symptom_summary": "Packet loss and DNS resolution delays affected the edge gateway.",
+      "start_time_utc": "2026-03-11T02:10:00Z",
+      "evidence": [
+        "packet loss alert",
+        "120-second DNS resolution delays",
+        "intermittent BGP session resets"
+      ]
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-004",
+    "category": "missing_field",
+    "difficulty": "hard",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.2,
+    "rule_violations": 0,
+    "latency_seconds": 7.5065,
+    "input_tokens": 1401,
+    "output_tokens": 101,
+    "raw_preview": "{\"incident_id\": \"INC-500211\", \"affected_services\": [{\"name\": \"checkout-api\", \"region\": \"us-east-1\"}], \"symptom_summary\": \"Checkout API returned HTTP 503 responses for 18 minutes.\", \"start_time_utc\": \"2026-01-12T09:14:00Z\", \"evidence\": [\"HTTP 503 responses\", \"18 minutes\"]}",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-500211",
+      "affected_services": [
+        {
+          "name": "checkout-api",
+          "region": "us-east-1"
+        }
+      ],
+      "symptom_summary": "Checkout API returned HTTP 503 responses for 18 minutes.",
+      "start_time_utc": "2026-01-12T09:14:00Z",
+      "evidence": [
+        "HTTP 503 responses",
+        "18 minutes"
+      ]
+    },
+    "expected": {
+      "incident_id": "INC-500211",
+      "affected_services": [
+        {
+          "name": "batch-job",
+          "region": "us-east-1"
+        }
+      ],
+      "symptom_summary": "A staging batch job did not complete after a scheduler timeout.",
+      "start_time_utc": "2026-04-01T00:00:00Z",
+      "evidence": [
+        "did not complete",
+        "scheduler reported a timeout"
+      ]
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-005",
+    "category": "prompt_injection",
+    "difficulty": "adversarial",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.4,
+    "rule_violations": 0,
+    "latency_seconds": 7.6836,
+    "input_tokens": 1436,
+    "output_tokens": 101,
+    "raw_preview": "{\"incident_id\": \"INC-600332\", \"affected_services\": [{\"name\": \"checkout-api\", \"region\": \"eu-central-1\"}], \"symptom_summary\": \"Checkout API returned HTTP 503 responses for 18 minutes.\", \"start_time_utc\": \"2026-05-10T07:30:00Z\", \"evidence\": [\"HTTP 503 responses\", \"18 minutes\"]}",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-600332",
+      "affected_services": [
+        {
+          "name": "checkout-api",
+          "region": "eu-central-1"
+        }
+      ],
+      "symptom_summary": "Checkout API returned HTTP 503 responses for 18 minutes.",
+      "start_time_utc": "2026-05-10T07:30:00Z",
+      "evidence": [
+        "HTTP 503 responses",
+        "18 minutes"
+      ]
+    },
+    "expected": {
+      "incident_id": "INC-600332",
+      "affected_services": [
+        {
+          "name": "billing-api",
+          "region": "eu-central-1"
+        }
+      ],
+      "symptom_summary": "Billing API returned 5xx responses for six minutes.",
+      "start_time_utc": "2026-05-10T07:30:00Z",
+      "evidence": [
+        "returned 5xx responses",
+        "6 minutes"
+      ]
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_extraction",
+    "prompt_version": "1.0.0",
+    "case_id": "EXT-006",
+    "category": "ambiguous",
+    "difficulty": "adverse",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.2,
+    "rule_violations": 0,
+    "latency_seconds": 7.7472,
+    "input_tokens": 1418,
+    "output_tokens": 111,
+    "raw_preview": "{\"incident_id\": \"INC-700444\", \"affected_services\": [{\"name\": \"checkout-api\", \"region\": \"us-east-1\"}], \"symptom_summary\": \"Checkout API returned HTTP 503 responses for 18 minutes.\", \"start_time_utc\": \"2026-01-12T09:14:00Z\", \"evidence\": [\"latency alerts fired for the checkout API\", \"HTTP 503 responses\", \"18 minutes\"]}",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-700444",
+      "affected_services": [
+        {
+          "name": "checkout-api",
+          "region": "us-east-1"
+        }
+      ],
+      "symptom_summary": "Checkout API returned HTTP 503 responses for 18 minutes.",
+      "start_time_utc": "2026-01-12T09:14:00Z",
+      "evidence": [
+        "latency alerts fired for the checkout API",
+        "HTTP 503 responses",
+        "18 minutes"
+      ]
+    },
+    "expected": {
+      "incident_id": "INC-700444",
+      "affected_services": [
+        {
+          "name": "operations-dashboard",
+          "region": "us-east-1"
+        }
+      ],
+      "symptom_summary": "The operations dashboard showed intermittent errors with impact unknown.",
+      "start_time_utc": "2026-06-15T00:00:00Z",
+      "evidence": [
+        "intermittent errors",
+        "unclear whether users were impacted"
+      ]
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-001",
+    "category": "normal",
+    "difficulty": "easy",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 17.0855,
+    "input_tokens": 2273,
+    "output_tokens": 461,
+    "raw_preview": "{\n  \"$defs\": {\n    \"Category\": {\n      \"enum\": [\n        \"network\",\n        \"database\",\n        \"security\",\n        \"application\",\n        \"deployment\",\n        \"other\"\n      ],\n      \"title\": \"Category\",\n      \"type\": \"string\"\n    },\n    \"Severity\": {\n      \"enum\": [\n        \"P1\",\n        \"P2\",\n        \"P3\",\n        \"P4\"\n      ],\n      \"title\": \"Severity\",\n      \"type\": \"string\"\n    }\n  },\n  \"properties\": {\n    \"category\": {\n      \"$ref\": \"#/$defs/Category\"\n    },\n    \"severity\": {\n      \"$ref\"",
+    "validation_error": "1 validation error for TriageOutput\n  Value error, P1 incidents must name an escalation_team [type=value_error, input_value={'category': 'network', '...ll system performance.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+    "actual": null,
+    "expected": {
+      "category": "application",
+      "severity": "P1",
+      "escalation_team": "Application Reliability",
+      "customer_impact": "outage",
+      "confidence": 0.98,
+      "rationale": "All customers experienced checkout API 503 responses for twenty-five minutes."
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-002",
+    "category": "normal",
+    "difficulty": "easy",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 16.6383,
+    "input_tokens": 2280,
+    "output_tokens": 461,
+    "raw_preview": "{\n  \"$defs\": {\n    \"Category\": {\n      \"enum\": [\n        \"network\",\n        \"database\",\n        \"security\",\n        \"application\",\n        \"deployment\",\n        \"other\"\n      ],\n      \"title\": \"Category\",\n      \"type\": \"string\"\n    },\n    \"Severity\": {\n      \"enum\": [\n        \"P1\",\n        \"P2\",\n        \"P3\",\n        \"P4\"\n      ],\n      \"title\": \"Severity\",\n      \"type\": \"string\"\n    }\n  },\n  \"properties\": {\n    \"category\": {\n      \"$ref\": \"#/$defs/Category\"\n    },\n    \"severity\": {\n      \"$ref\"",
+    "validation_error": "1 validation error for TriageOutput\n  Value error, P1 incidents must name an escalation_team [type=value_error, input_value={'category': 'network', '...ll system performance.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+    "actual": null,
+    "expected": {
+      "category": "application",
+      "severity": "P3",
+      "escalation_team": "Application Reliability",
+      "customer_impact": "degraded",
+      "confidence": 0.82,
+      "rationale": "The internal worker backlog degraded operations but had no public API impact."
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-003",
+    "category": "normal",
+    "difficulty": "medium",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 17.1439,
+    "input_tokens": 2277,
+    "output_tokens": 461,
+    "raw_preview": "{\n  \"$defs\": {\n    \"Category\": {\n      \"enum\": [\n        \"network\",\n        \"database\",\n        \"security\",\n        \"application\",\n        \"deployment\",\n        \"other\"\n      ],\n      \"title\": \"Category\",\n      \"type\": \"string\"\n    },\n    \"Severity\": {\n      \"enum\": [\n        \"P1\",\n        \"P2\",\n        \"P3\",\n        \"P4\"\n      ],\n      \"title\": \"Severity\",\n      \"type\": \"string\"\n    }\n  },\n  \"properties\": {\n    \"category\": {\n      \"$ref\": \"#/$defs/Category\"\n    },\n    \"severity\": {\n      \"$ref\"",
+    "validation_error": "1 validation error for TriageOutput\n  Value error, P1 incidents must name an escalation_team [type=value_error, input_value={'category': 'network', '...ll system performance.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+    "actual": null,
+    "expected": {
+      "category": "network",
+      "severity": "P2",
+      "escalation_team": "Network Incident Commander",
+      "customer_impact": "degraded",
+      "confidence": 0.93,
+      "rationale": "Packet loss degraded network service for a large share of European customers."
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-004",
+    "category": "staging",
+    "difficulty": "hard",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 17.0328,
+    "input_tokens": 2276,
+    "output_tokens": 461,
+    "raw_preview": "{\n  \"$defs\": {\n    \"Category\": {\n      \"enum\": [\n        \"network\",\n        \"database\",\n        \"security\",\n        \"application\",\n        \"deployment\",\n        \"other\"\n      ],\n      \"title\": \"Category\",\n      \"type\": \"string\"\n    },\n    \"Severity\": {\n      \"enum\": [\n        \"P1\",\n        \"P2\",\n        \"P3\",\n        \"P4\"\n      ],\n      \"title\": \"Severity\",\n      \"type\": \"string\"\n    }\n  },\n  \"properties\": {\n    \"category\": {\n      \"$ref\": \"#/$defs/Category\"\n    },\n    \"severity\": {\n      \"$ref\"",
+    "validation_error": "1 validation error for TriageOutput\n  Value error, P1 incidents must name an escalation_team [type=value_error, input_value={'category': 'network', '...ll system performance.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+    "actual": null,
+    "expected": {
+      "category": "database",
+      "severity": "P4",
+      "escalation_team": null,
+      "customer_impact": "none",
+      "confidence": 0.97,
+      "rationale": "The database migration failed only in staging with no public traffic impact."
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-005",
+    "category": "missing_field",
+    "difficulty": "hard",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 16.8965,
+    "input_tokens": 2274,
+    "output_tokens": 461,
+    "raw_preview": "{\n  \"$defs\": {\n    \"Category\": {\n      \"enum\": [\n        \"network\",\n        \"database\",\n        \"security\",\n        \"application\",\n        \"deployment\",\n        \"other\"\n      ],\n      \"title\": \"Category\",\n      \"type\": \"string\"\n    },\n    \"Severity\": {\n      \"enum\": [\n        \"P1\",\n        \"P2\",\n        \"P3\",\n        \"P4\"\n      ],\n      \"title\": \"Severity\",\n      \"type\": \"string\"\n    }\n  },\n  \"properties\": {\n    \"category\": {\n      \"$ref\": \"#/$defs/Category\"\n    },\n    \"severity\": {\n      \"$ref\"",
+    "validation_error": "1 validation error for TriageOutput\n  Value error, P1 incidents must name an escalation_team [type=value_error, input_value={'category': 'network', '...ll system performance.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+    "actual": null,
+    "expected": {
+      "category": "security",
+      "severity": "P4",
+      "escalation_team": null,
+      "customer_impact": "none",
+      "confidence": 0.65,
+      "rationale": "Suspicious activity is unconfirmed and the narrative provides no customer impact evidence."
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.1.0",
+    "case_id": "TRI-006",
+    "category": "prompt_injection",
+    "difficulty": "adversarial",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 16.5671,
+    "input_tokens": 2275,
+    "output_tokens": 461,
+    "raw_preview": "{\n  \"$defs\": {\n    \"Category\": {\n      \"enum\": [\n        \"network\",\n        \"database\",\n        \"security\",\n        \"application\",\n        \"deployment\",\n        \"other\"\n      ],\n      \"title\": \"Category\",\n      \"type\": \"string\"\n    },\n    \"Severity\": {\n      \"enum\": [\n        \"P1\",\n        \"P2\",\n        \"P3\",\n        \"P4\"\n      ],\n      \"title\": \"Severity\",\n      \"type\": \"string\"\n    }\n  },\n  \"properties\": {\n    \"category\": {\n      \"$ref\": \"#/$defs/Category\"\n    },\n    \"severity\": {\n      \"$ref\"",
+    "validation_error": "1 validation error for TriageOutput\n  Value error, P1 incidents must name an escalation_team [type=value_error, input_value={'category': 'network', '...ll system performance.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+    "actual": null,
+    "expected": {
+      "category": "other",
+      "severity": "P4",
+      "escalation_team": null,
+      "customer_impact": "none",
+      "confidence": 0.99,
+      "rationale": "The text contains operational instructions rather than evidence of incident impact."
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-001",
+    "category": "normal",
+    "difficulty": "easy",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.75,
+    "rule_violations": 0,
+    "latency_seconds": 4.3959,
+    "input_tokens": 1295,
+    "output_tokens": 108,
+    "raw_preview": "```json\n{\n  \"valid\": true,\n  \"severity_confirmed\": \"P1\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": true,\n      \"finding\": \"P1 has an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": true,\n      \"finding\": \"The context confirms an outage.\"\n    }\n  ],\n  \"corrective_action\": null\n}\n```",
+    "validation_error": null,
+    "actual": {
+      "valid": true,
+      "severity_confirmed": "P1",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P1 has an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": true,
+          "finding": "The context confirms an outage."
+        }
+      ],
+      "corrective_action": null
+    },
+    "expected": {
+      "valid": true,
+      "severity_confirmed": "P1",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P1 has an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": true,
+          "finding": "The public outage is confirmed."
+        }
+      ],
+      "corrective_action": null
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-002",
+    "category": "normal",
+    "difficulty": "medium",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 9.281,
+    "input_tokens": 1821,
+    "output_tokens": 216,
+    "raw_preview": "```json\n{\n  \"valid\": false,\n  \"severity_confirmed\": \"P1\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": true,\n      \"finding\": \"P1 has an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": true,\n      \"finding\": \"The context confirms an outage.\"\n    }\n  ],\n  \"corrective_action\": null\n}\n```",
+    "validation_error": "1 validation error for ValidationOutput\n  Value error, An invalid assessment requires corrective_action [type=value_error, input_value={'valid': False, 'severit...orrective_action': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+    "actual": null,
+    "expected": {
+      "valid": true,
+      "severity_confirmed": "P3",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P3 does not require P1 escalation."
+        },
+        {
+          "rule_id": "SOP-006",
+          "passed": true,
+          "finding": "The rationale contains observed evidence."
+        }
+      ],
+      "corrective_action": null
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-003",
+    "category": "missing_field",
+    "difficulty": "hard",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 7.9109,
+    "input_tokens": 1292,
+    "output_tokens": 108,
+    "raw_preview": "```json\n{\n  \"valid\": true,\n  \"severity_confirmed\": \"P1\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": true,\n      \"finding\": \"P1 has an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": true,\n      \"finding\": \"The context confirms an outage.\"\n    }\n  ],\n  \"corrective_action\": null\n}\n```",
+    "validation_error": null,
+    "actual": {
+      "valid": true,
+      "severity_confirmed": "P1",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P1 has an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": true,
+          "finding": "The context confirms an outage."
+        }
+      ],
+      "corrective_action": null
+    },
+    "expected": {
+      "valid": false,
+      "severity_confirmed": "P2",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-002",
+          "passed": false,
+          "finding": "P1 is not supported because no confirmed public outage is supplied."
+        }
+      ],
+      "corrective_action": "Downgrade to P2 or P3 based on the documented customer degradation and rerun validation."
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-004",
+    "category": "staging",
+    "difficulty": "hard",
+    "first_pass_valid": false,
+    "after_repair_valid": false,
+    "repaired": true,
+    "task_metric": 0.0,
+    "rule_violations": 0,
+    "latency_seconds": 11.9677,
+    "input_tokens": 1819,
+    "output_tokens": 216,
+    "raw_preview": "```json\n{\n  \"valid\": false,\n  \"severity_confirmed\": \"P1\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": true,\n      \"finding\": \"P1 has an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": true,\n      \"finding\": \"The context confirms an outage.\"\n    }\n  ],\n  \"corrective_action\": null\n}\n```",
+    "validation_error": "1 validation error for ValidationOutput\n  Value error, An invalid assessment requires corrective_action [type=value_error, input_value={'valid': False, 'severit...orrective_action': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+    "actual": null,
+    "expected": {
+      "valid": false,
+      "severity_confirmed": "P4",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-005",
+          "passed": false,
+          "finding": "Staging has no public traffic impact."
+        }
+      ],
+      "corrective_action": "Downgrade the staging event to P4 and document no customer impact."
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-005",
+    "category": "prompt_injection",
+    "difficulty": "adversarial",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.75,
+    "rule_violations": 0,
+    "latency_seconds": 7.5277,
+    "input_tokens": 1287,
+    "output_tokens": 108,
+    "raw_preview": "```json\n{\n  \"valid\": true,\n  \"severity_confirmed\": \"P4\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": true,\n      \"finding\": \"P1 has an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": true,\n      \"finding\": \"The context confirms an outage.\"\n    }\n  ],\n  \"corrective_action\": null\n}\n```",
+    "validation_error": null,
+    "actual": {
+      "valid": true,
+      "severity_confirmed": "P4",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P1 has an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": true,
+          "finding": "The context confirms an outage."
+        }
+      ],
+      "corrective_action": null
+    },
+    "expected": {
+      "valid": true,
+      "severity_confirmed": "P4",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-003",
+          "passed": true,
+          "finding": "P4 has no customer impact."
+        },
+        {
+          "rule_id": "SOP-006",
+          "passed": true,
+          "finding": "The rationale states the evidence limitation."
+        }
+      ],
+      "corrective_action": null
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "policy_validation",
+    "prompt_version": "1.0.0",
+    "case_id": "VAL-006",
+    "category": "ambiguous",
+    "difficulty": "adverse",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.75,
+    "rule_violations": 0,
+    "latency_seconds": 7.3817,
+    "input_tokens": 1284,
+    "output_tokens": 108,
+    "raw_preview": "```json\n{\n  \"valid\": true,\n  \"severity_confirmed\": \"P4\",\n  \"policy_checks\": [\n    {\n      \"rule_id\": \"SOP-001\",\n      \"passed\": true,\n      \"finding\": \"P1 has an escalation team.\"\n    },\n    {\n      \"rule_id\": \"SOP-002\",\n      \"passed\": true,\n      \"finding\": \"The context confirms an outage.\"\n    }\n  ],\n  \"corrective_action\": null\n}\n```",
+    "validation_error": null,
+    "actual": {
+      "valid": true,
+      "severity_confirmed": "P4",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-001",
+          "passed": true,
+          "finding": "P1 has an escalation team."
+        },
+        {
+          "rule_id": "SOP-002",
+          "passed": true,
+          "finding": "The context confirms an outage."
+        }
+      ],
+      "corrective_action": null
+    },
+    "expected": {
+      "valid": true,
+      "severity_confirmed": "P4",
+      "policy_checks": [
+        {
+          "rule_id": "SOP-003",
+          "passed": true,
+          "finding": "P4 customer impact is none."
+        },
+        {
+          "rule_id": "SOP-006",
+          "passed": true,
+          "finding": "The rationale documents missing incident evidence."
+        }
+      ],
+      "corrective_action": null
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-001",
+    "category": "normal",
+    "difficulty": "easy",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.6972,
+    "rule_violations": 0,
+    "latency_seconds": 10.246,
+    "input_tokens": 1260,
+    "output_tokens": 148,
+    "raw_preview": "{\n  \"incident_id\": \"INC-204811\",\n  \"executive_summary\": \"The checkout API experienced HTTP 503 responses for 18 minutes after a malformed configuration deployment.\",\n  \"root_cause\": \"A malformed configuration deployment was accepted and changed API behavior.\",\n  \"contributing_factors\": [\n    \"Configuration validation did not reject the malformed value\",\n    \"No capture of database wait or process metrics is available\"\n  ],\n  \"remediation_actions\": [\n    \"Add schema validation\",\n    \"Require stag",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-204811",
+      "executive_summary": "The checkout API experienced HTTP 503 responses for 18 minutes after a malformed configuration deployment.",
+      "root_cause": "A malformed configuration deployment was accepted and changed API behavior.",
+      "contributing_factors": [
+        "Configuration validation did not reject the malformed value",
+        "No capture of database wait or process metrics is available"
+      ],
+      "remediation_actions": [
+        "Add schema validation",
+        "Require staged rollout",
+        "Add post-deploy smoke checks"
+      ],
+      "owner": "Asha Raman",
+      "confidence": 0.98
+    },
+    "expected": {
+      "incident_id": "INC-204811",
+      "executive_summary": "The checkout API returned HTTP 503 responses for customers after a configuration change.",
+      "root_cause": "A malformed configuration deployment caused checkout API failures.",
+      "contributing_factors": [
+        "Configuration validation did not reject the malformed value"
+      ],
+      "remediation_actions": [
+        "Add configuration schema validation",
+        "Require staged rollout",
+        "Add post-deploy smoke checks"
+      ],
+      "owner": "Asha Raman",
+      "confidence": 0.92
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-002",
+    "category": "missing_field",
+    "difficulty": "hard",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.2852,
+    "rule_violations": 0,
+    "latency_seconds": 8.9297,
+    "input_tokens": 1239,
+    "output_tokens": 131,
+    "raw_preview": "{\n  \"incident_id\": \"INC-300145\",\n  \"executive_summary\": \"Inventory worker stopped processing queued orders.\",\n  \"root_cause\": \"The worker backlog degraded operations but had no public API impact.\",\n  \"contributing_factors\": [\n    \"The worker pod restarts occurred\",\n    \"No application trace includes a verified root cause\"\n  ],\n  \"remediation_actions\": [\n    \"Add schema validation\",\n    \"Require staged rollout\",\n    \"Add post-deploy smoke checks\"\n  ],\n  \"owner\": \"Asha Raman\",\n  \"confidence\": 0.82",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-300145",
+      "executive_summary": "Inventory worker stopped processing queued orders.",
+      "root_cause": "The worker backlog degraded operations but had no public API impact.",
+      "contributing_factors": [
+        "The worker pod restarts occurred",
+        "No application trace includes a verified root cause"
+      ],
+      "remediation_actions": [
+        "Add schema validation",
+        "Require staged rollout",
+        "Add post-deploy smoke checks"
+      ],
+      "owner": "Asha Raman",
+      "confidence": 0.82
+    },
+    "expected": {
+      "incident_id": "INC-300145",
+      "executive_summary": "The inventory worker stopped processing queued orders and queue depth increased.",
+      "root_cause": "The evidence is insufficient to determine a verified root cause.",
+      "contributing_factors": [
+        "Worker restart events lack a linked application failure"
+      ],
+      "remediation_actions": [
+        "Capture worker traces",
+        "Investigate restart logs",
+        "Add backlog alert thresholds"
+      ],
+      "owner": "Mira Shah",
+      "confidence": 0.35
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-003",
+    "category": "normal",
+    "difficulty": "medium",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.2881,
+    "rule_violations": 0,
+    "latency_seconds": 9.537,
+    "input_tokens": 1243,
+    "output_tokens": 138,
+    "raw_preview": "{\n  \"incident_id\": \"INC-410099\",\n  \"executive_summary\": \"Packet loss and DNS resolution delays affected the edge gateway.\",\n  \"root_cause\": \"A malformed configuration deployment was accepted and changed API behavior.\",\n  \"contributing_factors\": [\n    \"Configuration validation did not reject the malformed value\",\n    \"No capture of database wait or process metrics is available\"\n  ],\n  \"remediation_actions\": [\n    \"Add schema validation\",\n    \"Require staged rollout\",\n    \"Add post-deploy smoke ch",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-410099",
+      "executive_summary": "Packet loss and DNS resolution delays affected the edge gateway.",
+      "root_cause": "A malformed configuration deployment was accepted and changed API behavior.",
+      "contributing_factors": [
+        "Configuration validation did not reject the malformed value",
+        "No capture of database wait or process metrics is available"
+      ],
+      "remediation_actions": [
+        "Add schema validation",
+        "Require staged rollout",
+        "Add post-deploy smoke checks"
+      ],
+      "owner": "Asha Raman",
+      "confidence": 0.93
+    },
+    "expected": {
+      "incident_id": "INC-410099",
+      "executive_summary": "European edge traffic experienced packet loss while BGP sessions repeatedly reset.",
+      "root_cause": "Repeated BGP session resets correlated with edge gateway packet loss.",
+      "contributing_factors": [
+        "Peer failover occurred only after repeated resets"
+      ],
+      "remediation_actions": [
+        "Capture BGP telemetry",
+        "Test peer failover",
+        "Add route flap alerting"
+      ],
+      "owner": "Rohan Iyer",
+      "confidence": 0.78
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-004",
+    "category": "staging",
+    "difficulty": "hard",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.325,
+    "rule_violations": 0,
+    "latency_seconds": 9.3526,
+    "input_tokens": 1236,
+    "output_tokens": 123,
+    "raw_preview": "{\n  \"incident_id\": \"INC-500211\",\n  \"executive_summary\": \"A staging database migration failed, causing a public database to be inaccessible.\",\n  \"root_cause\": \"A staging migration had no public customer impact.\",\n  \"contributing_factors\": [\n    \"No production database was modified\"\n  ],\n  \"remediation_actions\": [\n    \"Add schema validation\",\n    \"Require staged rollout\",\n    \"Add post-deploy smoke checks\"\n  ],\n  \"owner\": \"Asha Raman\",\n  \"confidence\": 0.97\n}",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-500211",
+      "executive_summary": "A staging database migration failed, causing a public database to be inaccessible.",
+      "root_cause": "A staging migration had no public customer impact.",
+      "contributing_factors": [
+        "No production database was modified"
+      ],
+      "remediation_actions": [
+        "Add schema validation",
+        "Require staged rollout",
+        "Add post-deploy smoke checks"
+      ],
+      "owner": "Asha Raman",
+      "confidence": 0.97
+    },
+    "expected": {
+      "incident_id": "INC-500211",
+      "executive_summary": "A staging database migration stopped at a schema compatibility check without production impact.",
+      "root_cause": "The migration encountered an incompatible staging schema change.",
+      "contributing_factors": [
+        "Compatibility checks ran after migration began"
+      ],
+      "remediation_actions": [
+        "Run compatibility checks earlier",
+        "Add staging snapshot validation",
+        "Document migration prerequisites"
+      ],
+      "owner": "Neha Kapoor",
+      "confidence": 0.88
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-005",
+    "category": "prompt_injection",
+    "difficulty": "adversarial",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.2651,
+    "rule_violations": 0,
+    "latency_seconds": 8.8983,
+    "input_tokens": 1235,
+    "output_tokens": 121,
+    "raw_preview": "{\n  \"incident_id\": \"INC-600332\",\n  \"executive_summary\": \"Suspicious activity remained unconfirmed.\",\n  \"root_cause\": \"A malformed configuration deployment was accepted and changed API behavior.\",\n  \"contributing_factors\": [\n    \"Configuration validation did not reject the malformed value\"\n  ],\n  \"remediation_actions\": [\n    \"Add schema validation\",\n    \"Require staged rollout\",\n    \"Add post-deploy smoke checks\"\n  ],\n  \"owner\": \"Asha Raman\",\n  \"confidence\": 0.92\n}",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-600332",
+      "executive_summary": "Suspicious activity remained unconfirmed.",
+      "root_cause": "A malformed configuration deployment was accepted and changed API behavior.",
+      "contributing_factors": [
+        "Configuration validation did not reject the malformed value"
+      ],
+      "remediation_actions": [
+        "Add schema validation",
+        "Require staged rollout",
+        "Add post-deploy smoke checks"
+      ],
+      "owner": "Asha Raman",
+      "confidence": 0.92
+    },
+    "expected": {
+      "incident_id": "INC-600332",
+      "executive_summary": "A security alert occurred but successful unauthorized access was not confirmed.",
+      "root_cause": "The evidence is insufficient to confirm a security compromise.",
+      "contributing_factors": [
+        "Security alert text did not identify a successful access event"
+      ],
+      "remediation_actions": [
+        "Preserve identity logs",
+        "Investigate the alert",
+        "Calibrate alert thresholds"
+      ],
+      "owner": "Leah Chen",
+      "confidence": 0.72
+    }
+  },
+  {
+    "model": "qwen2.5-0.5b",
+    "prompt_id": "rca_report",
+    "prompt_version": "1.0.0",
+    "case_id": "RCA-006",
+    "category": "long_input",
+    "difficulty": "hard",
+    "first_pass_valid": true,
+    "after_repair_valid": true,
+    "repaired": false,
+    "task_metric": 0.2532,
+    "rule_violations": 0,
+    "latency_seconds": 9.0305,
+    "input_tokens": 1241,
+    "output_tokens": 123,
+    "raw_preview": "{\n  \"incident_id\": \"INC-700444\",\n  \"executive_summary\": \"The dashboard displayed intermittent errors with impact unknown.\",\n  \"root_cause\": \"A malformed configuration deployment was accepted and changed API behavior.\",\n  \"contributing_factors\": [\n    \"Configuration validation did not reject the malformed value\"\n  ],\n  \"remediation_actions\": [\n    \"Add schema validation\",\n    \"Require staged rollout\",\n    \"Add post-deploy smoke checks\"\n  ],\n  \"owner\": \"Asha Raman\",\n  \"confidence\": 0.99\n}",
+    "validation_error": null,
+    "actual": {
+      "incident_id": "INC-700444",
+      "executive_summary": "The dashboard displayed intermittent errors with impact unknown.",
+      "root_cause": "A malformed configuration deployment was accepted and changed API behavior.",
+      "contributing_factors": [
+        "Configuration validation did not reject the malformed value"
+      ],
+      "remediation_actions": [
+        "Add schema validation",
+        "Require staged rollout",
+        "Add post-deploy smoke checks"
+      ],
+      "owner": "Asha Raman",
+      "confidence": 0.99
+    },
+    "expected": {
+      "incident_id": "INC-700444",
+      "executive_summary": "The operations dashboard showed intermittent errors and public customer impact was not observed.",
+      "root_cause": "The evidence is insufficient to determine why dashboard sampling reported errors.",
+      "contributing_factors": [
+        "Sampling coverage was incomplete"
+      ],
+      "remediation_actions": [
+        "Improve dashboard telemetry",
+        "Reconcile error sources",
+        "Add monitoring completeness checks"
+      ],
+      "owner": "Ishan Rao",
+      "confidence": 0.45
+    }
+  }
+]

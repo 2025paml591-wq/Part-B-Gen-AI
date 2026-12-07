@@ -1,0 +1,2 @@
+model,family,provider,quantization,seed,temperature,case_count,first_pass_schema_valid_rate,after_repair_schema_valid_rate,macro_category_f1,average_task_metric,p50_latency,p95_latency,avg_input_tokens,avg_output_tokens,rule_violation_count
+qwen2.5-0.5b,qwen,ollama,default Ollama Q4_K_M where available,42,0.0,24,0.5833,0.5833,,0.2485,9.3168,17.1351,1677.0,270.7,0

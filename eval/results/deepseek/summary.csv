@@ -1,0 +1,2 @@
+model,family,provider,quantization,seed,temperature,case_count,first_pass_schema_valid_rate,after_repair_schema_valid_rate,macro_category_f1,average_task_metric,p50_latency,p95_latency,avg_input_tokens,avg_output_tokens,rule_violation_count
+deepseek-r1-1.5b,deepseek,ollama,default Ollama Q4_K_M where available,42,0.0,24,0.625,0.8333,0.2667,0.2926,35.8648,51.5536,1489.8,920.8,0
